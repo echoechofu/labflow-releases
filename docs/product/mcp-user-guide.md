@@ -1,4 +1,4 @@
-# LabFlow MCP 安装与使用指南（测试版）
+# LabFlow MCP 安装与使用指南
 
 本文面向希望使用 Codex、ChatGPT 桌面应用、WorkBuddy 或其他 MCP 客户端操作 LabFlow 的用户。
 
@@ -16,9 +16,7 @@ Codex / ChatGPT Desktop / WorkBuddy
 
 ## 1. 安装前先确认当前发布状态
 
-从 **LabFlow 0.1.6 macOS** 起，官方 macOS App 已内置 `labflow-mcp`，普通用户安装 App 后即可注册到本机 Agent。无需源码、无需单独下载 MCP 二进制，也不需要 LabFlow 账号或 API Key。
-
-LabFlow 0.1.7 的 macOS 与 Windows 官方安装包均内置 MCP sidecar。普通用户安装 App 后即可注册到本机 Agent，无需取得源码或单独下载 `labflow-mcp`；不要从非官方来源下载 MCP 二进制。
+**LabFlow 0.1.9** 的 macOS 和 Windows 官方安装包均内置 `labflow-mcp`。安装应用后即可将它注册到本机 Agent，无需源码、单独下载 MCP 程序、LabFlow 账号或 API Key。macOS 版从 0.1.6 起就已内置该程序。
 
 桌面版和 MCP 最好使用相同版本。版本不一致时，工具参数、验证规则或数据库 schema 可能不匹配。
 
@@ -61,10 +59,9 @@ OpenAI 官方说明中，ChatGPT 桌面应用、Codex CLI 和 IDE 扩展可使�
 
 ## 4. 准备工作
 
-当前源码测试通道需要：
+使用官方安装包时，macOS 用户可直接查看第 5.4 节，Windows 用户可直接查看第 6.2 节。只有从源码构建 MCP 时才需要以下开发环境。
 
-- LabFlow Desktop 0.1.6（macOS 内置 MCP 方式）；
-- `labflow-eln` 私有源码仓库的合法访问权限；
+- `labflow-eln` 源码仓库的合法访问权限；
 - Node.js 24；
 - Rust 1.98.0；
 - macOS 构建时需要 Xcode Command Line Tools；
@@ -79,7 +76,7 @@ Windows: %APPDATA%\LabFlow\
 
 LabFlow Desktop 不需要一直保持打开。MCP 可独立启动并连接同一工作区；当 Desktop 窗口重新获得焦点时，会重新读取 MCP 已提交的变化。
 
-## 5. macOS 安装：推荐方式
+## 5. macOS 安装
 
 ### 5.1 打开源码仓库
 
@@ -140,9 +137,9 @@ codex mcp get labflow
 
 在图形化 MCP 设置中，也可以把同一路径填入 STDIO Server 的 Command。以后用新版 `LabFlow.app` 覆盖旧版时，只要 App 名称和安装位置不变，就不需要重新注册。
 
-## 6. Windows 安装：当前手动方式
+## 6. Windows 安装
 
-当前 Bash 一键脚本主要面向 macOS。Windows 源码测试用户应在 Windows 本机原生构建，不要把 macOS 二进制复制到 Windows。
+通过 `LabFlow-0.1.9-Windows-x64-Setup.exe` 安装后，在 LabFlow 安装目录找到 `labflow-mcp.exe`，用完整路径注册到客户端。只有从源码构建时才需要执行第 6.1 节。
 
 ### 6.1 构建 MCP
 
@@ -374,5 +371,5 @@ codex mcp remove labflow
 
 - [LabFlow 用户手册](user-guide.md)
 - [核心对象、Record 与 Sample Flow 使用指南](core-objects-and-sample-flow-guide.md)
-- [源码构建与客户端配置说明](../setup/labflow-agent-install.md)
+- [源码构建与客户端配置说明](https://github.com/echoechofu/labflow-eln/blob/main/docs/setup/labflow-agent-install.md)
 - [OpenAI MCP 官方文档](https://developers.openai.com/docs/extend/mcp)

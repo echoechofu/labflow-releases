@@ -1,5 +1,18 @@
 # LabFlow Changelog
 
+## [0.1.9](https://github.com/echoechofu/labflow-releases/releases/tag/v0.1.9) — 2026-12-15
+
+- 周日历新增「聚焦日程」。收起全周都没有安排的整小时，午间等空档缩成一行，七天共用同一条时间轴。
+- 点击「全天」可恢复 24 小时视图。LabFlow 会在本机记住上次选择，并按当周可见任务重新计算显示范围。
+- 跨夜和跨周任务按日期分段显示，点击任一段都能打开原任务。没有可见任务时，聚焦视图显示「本周暂无安排」。
+- 更新了日历截图、用户手册和 macOS、Windows 安装说明。
+
+## [0.1.8](https://github.com/echoechofu/labflow-releases/releases/tag/v0.1.8) — 2026-10-09
+
+- 删除 Record 实验文件前可查看依赖提示，确认后清理相关引用。
+- 在外部应用编辑实验文件后，可刷新文件大小、哈希值和图片预览。
+- 提供 Apple Silicon macOS 和 Windows x64 安装包与应用内更新。
+
 ## 0.1.7 — 2026-09-26（Windows 包补充于 2026-09-30）
 
 - Apple Silicon macOS 与 Windows 10/11 x64 均已提供 0.1.7 安装包；Windows 当前提供 `Setup.exe`。

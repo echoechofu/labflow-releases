@@ -1,21 +1,23 @@
 # LabFlow 用户手册
 
-本手册适用于 **LabFlow 0.1.7 测试版**，重点说明日常使用、自建 Protocol，以及实验已经进行到中途时如何开始使用 LabFlow。macOS 与 Windows 均已更新到 0.1.7，并支持从公开 GitHub Release 检查后续更新。关于 Project、Task、Protocol、Record、Sample 的完整关系和 Sample Flow 示例，请阅读[核心对象、Record 与 Sample Flow 使用指南](core-objects-and-sample-flow-guide.md)；需要连接 Codex、ChatGPT 桌面应用或其他 Agent 时，请阅读 [MCP 安装与使用指南](mcp-user-guide.md)。
+本手册适用于 **LabFlow 0.1.9** 的 macOS 和 Windows 版，介绍日历排期、自建 Protocol 和中途接入已有实验的方法。有关 Project、Task、Protocol、Record 和 Sample 的关系，请阅读[核心对象、Record 与 Sample Flow 使用指南](core-objects-and-sample-flow-guide.md)。如需接入 Codex、ChatGPT 桌面应用或其他 Agent，请阅读 [MCP 安装与使用指南](mcp-user-guide.md)。
 
 ## 1. 安装与数据位置
 
 从公开的 [LabFlow Downloads](https://github.com/echoechofu/labflow-releases/releases/latest) 下载与系统匹配的最新版文件：
 
-- Apple Silicon macOS 12+：下载包含 `Apple-Silicon` 的 ZIP 或 DMG；
-- Windows 10/11 x64：下载 0.1.7 中包含 `Windows-x64-Setup` 的 EXE。
+- Apple Silicon Mac（macOS 12 及以上）可下载文件名含 `Apple-Silicon` 的 ZIP 或 DMG。
+- Windows 10/11 x64 用户请下载 `LabFlow-0.1.9-Windows-x64-Setup.exe`。安装包未使用 Authenticode 签名，校验和安装步骤见 [Windows 安装与 SmartScreen 说明](windows-install.md)。
 
-如希望确认安装包与 Release 中发布的文件完全一致，可以同时下载 `SHA256SUMS.txt`：对 ZIP 或 DMG 执行 `shasum -a 256 <文件名>`，再用 `cat SHA256SUMS.txt` 查看官方值。两处 Hash 应完全一致；这是可选的完整性校验，不是安装的强制步骤。当前版本尚未经过 Apple Developer ID 签名和公证；解压并将 `LabFlow.app` 拖入“应用程序”后，先尝试打开一次。若被拦截，请打开“系统设置”→“隐私与安全性”，在“安全性”区域点击 `LabFlow was blocked to protect your Mac` 旁的“仍要打开”（Open Anyway），再在确认窗口中点击“打开”。应用内更新包会经过独立的 updater 签名验证，但这不等于 Apple 公证；系统再次评估应用时仍可能要求手动允许打开。
+在 Mac 上，如需校验下载文件，可同时下载 `SHA256SUMS-macOS-aarch64.txt`。在下载目录执行 `shasum -a 256 <文件名>`，将结果与校验文件中对应 ZIP 或 DMG 的值比对。如两者不同，请重新下载。
+
+解压 ZIP 或打开 DMG，将 `LabFlow.app` 拖入“应用程序”并尝试打开。当前版本尚未经过 Apple Developer ID 签名和公证。若被拦截，请打开“系统设置”→“隐私与安全性”，在“安全性”区域点击 `LabFlow was blocked to protect your Mac` 旁的“仍要打开”（Open Anyway），再在确认窗口中点击“打开”。应用内更新包会经过独立的 updater 签名验证，系统再次评估应用时仍可能要求手动允许打开。
 
 ### 1.1 应用内更新
 
-macOS 和 Windows 0.1.7 启动时会检查公开 GitHub Release。发现更高版本时，系统原生窗口会先询问是否下载；下载完成并验证签名后，会再次询问是否安装并重启。拒绝不会删除数据，也不会在后台强制安装，下次启动仍可再次选择。macOS 0.1.6 及更早版本、Windows 0.1.5 及更早版本没有更新组件，需要先手动安装一次 0.1.7；之后才能使用应用内更新。
+从 0.1.7 起，LabFlow 在 macOS 和 Windows 上启动时会检查公开 GitHub Release。发现更高版本时，系统先询问是否下载。下载完成并验证签名后，会再次询问是否安装并重启。拒绝不会删除数据，也不会在后台强制安装，下次启动仍可再次选择。
 
-Windows MVP 当前没有 Authenticode 签名。可按需核对 SHA-256，然后按 [Windows 安装与 SmartScreen 说明](windows-install.md)安装。
+macOS 0.1.6 及更早版本、Windows 0.1.5 及更早版本没有更新组件。请先手动安装 0.1.7 或更高版本，之后即可使用应用内更新。
 
 实验数据不会写入 App 安装目录，而是保存在：
 
@@ -64,6 +66,18 @@ Task 的上级关系表达实验安排或工作流依赖；实际使用了什么
 5. 点击“保存任务”。
 
 上级 Task 是可选的。没有上级 Task 的 Task 仍然可以使用已有 Sample 或登记外部 Sample。
+
+#### 聚焦日程
+
+在周日历右上方点击 **「聚焦日程」**，即可收起空白时段。七天共用一条时间轴，只要某天在这一小时内有可见任务，整周就会保留这一行。点击 **「全天」** 恢复 24 小时视图。LabFlow 会在本机记住上次选择。
+
+下图中，本周的任务集中在 09:00–12:00 和 14:00–16:00。日历收起早晚的空白时段，把午间两个空闲小时合并为一行「12:00 – 14:00 空闲」。
+
+![聚焦日程视图，上午和下午的任务之间显示一行 12:00 至 14:00 的空闲提示](../assets/screenshots/calendar-focus.png)
+
+切换周次时，日历会根据当周可见任务重新计算显示范围。整周没有可见任务时，聚焦视图显示「本周暂无安排」。跨夜任务按日期分段显示，点击任一段都能打开原任务。切换视图不会更改任务时间或实验记录。
+
+#### 管理实验的可见性
 
 Experiment 名称和可见性可在“实验”页进入对应 Experiment 后编辑。改名会同步到日历、Record、样本视图和后续导出；隐藏会让该 Experiment 及其 Task 从日历和默认实验列表消失，也不会再出现在新建 Task 的 Experiment 选项中。数据不会被删除。需要恢复时，点击实验列表右上角的“管理隐藏项”，打开对应 Experiment 并取消隐藏。
 
@@ -314,9 +328,11 @@ Procedure:
 
 点击“添加文件”可多选，也可从系统文件管理器将文件拖到实验文件区域。LabFlow 将原件复制到工作区，逐个显示复制进度和结果；失败项可重试。同名但内容不同的文件分别保存，本次记录中已有相同内容的文件会提示重复。归档不修改正文；成功导入的文件不会因取消正文编辑而撤销。
 
-PNG、JPEG、WebP、TIFF 可生成最长边不超过 1448 px 的 PNG 预览，并保留原图。无法生成预览时仍保留原文件，可用“打开”交给系统应用，或“另存为”导出副本。已有图片预览继续使用原有资源限制。
+PNG、JPEG、WebP、TIFF 可生成最长边不超过 1448 px 的 PNG 预览，并保留原图。无法生成预览时仍保留原文件，可用“打开”交给系统应用，或“另存为”导出副本。“打开”使用 LabFlow 工作区中的文件，外部应用可以直接修改并保存；返回 LabFlow 后，应用会提示点击“刷新文件信息”。刷新会重新计算文件大小、SHA-256 和图片预览，只有检测到文件内容或元数据变化时才更新附件信息并写入修改记录。
 
 需要在正文中说明某个文件时，点击文件旁的“插入正文”：图片有预览时插入图片引用，其他文件插入附件引用。引用加入当前正文草稿，点击“保存正文”后生效；点击“取消”只放弃正文修改。已有正文草稿会保留，不因新增附件而自动保存。
+
+每个文件都可以单独删除，删除前需要再次确认。未插入正文的普通附件直接从当前 Record 移除；已插入正文的附件会同时移除正文中的对应引用并写入修改记录。检测数据导入附件的确认框会说明影响，确认后同时删除该次导入的原始测量，以及使用这些测量生成的 ΔCt / ΔΔCt 分析；与该次导入无关的分析保留。
 
 ### 删除 Record
 

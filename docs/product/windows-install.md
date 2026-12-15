@@ -1,23 +1,17 @@
 # LabFlow Windows 安装与完整性校验
 
-本说明适用于 LabFlow MVP 的 **Windows 10/11 x64 未签名测试版**。安装包由私有源码仓库在 GitHub 托管的 Windows 虚拟机中原生构建，并发布到公开的 [LabFlow Downloads](https://github.com/echoechofu/labflow-releases/releases)。
+本说明适用于 **LabFlow 0.1.9（Windows 10/11 x64）**。安装包由源码仓库在 GitHub 托管的 Windows 虚拟机中原生构建，并发布到公开的 [LabFlow Downloads](https://github.com/echoechofu/labflow-releases/releases)。
 
 ## 1. 下载哪个文件
 
-普通用户优先下载：
-
-```text
-LabFlow-<版本>-Windows-x64-Setup.exe
-```
-
-`.msi` 是供学校、实验室或企业 IT 部署的备选格式。两种格式安装的是同一版 LabFlow，不需要重复安装。
+Windows 版仅发布 NSIS 安装包。请在 v0.1.9 的 Release 页面下载 `LabFlow-0.1.9-Windows-x64-Setup.exe`。
 
 ## 2. 可选：校验 SHA-256
 
 如希望确认安装包与官方发布文件完全一致，可同时下载 `SHA256SUMS-Windows-x64.txt`，然后在下载目录打开 PowerShell，执行：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\LabFlow-*-Windows-x64-Setup.exe
+Get-FileHash -Algorithm SHA256 .\LabFlow-0.1.9-Windows-x64-Setup.exe
 Get-Content .\SHA256SUMS-Windows-x64.txt
 ```
 
@@ -29,7 +23,7 @@ LabFlow MVP 当前没有 Windows Authenticode 代码签名。因此 Windows 可�
 
 请确认文件来自 `echoechofu/labflow-releases`。如果执行了 SHA-256 校验，还应确认校验结果匹配，然后按以下步骤继续：
 
-1. 双击 `LabFlow-<版本>-Windows-x64-Setup.exe`。
+1. 双击 `LabFlow-0.1.9-Windows-x64-Setup.exe`。
 2. 如出现蓝色 SmartScreen 界面，点击“更多信息”。
 3. 确认应用名称为 `LabFlow`，再点击“仍要运行”。
 4. 按安装向导完成安装并启动 LabFlow。
